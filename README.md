@@ -7,6 +7,22 @@ Rust 写的本地照片工具，三大能力：**照片编排**、**换背景**�
 
 ---
 
+## 0. 直接下载（不用自己编译）
+
+最新版在 [Releases](https://github.com/Jack-zhj/photo-studio/releases/latest)：
+
+| 下载 | 大小 | 适合谁 |
+|---|---|---|
+| [PhotoStudio-Setup-1.1.6.exe](https://github.com/Jack-zhj/photo-studio/releases/download/v1.1.6/PhotoStudio-Setup-1.1.6.exe) | 39 MB | **推荐**。安装包，含 64/32 位两套 + 可选兼容模式（Mesa 纯 CPU 渲染） |
+| [PhotoStudio.exe](https://github.com/Jack-zhj/photo-studio/releases/download/v1.1.6/PhotoStudio.exe) | 5.3 MB | 64 位免安装，双击即用 |
+| [PhotoStudio-x86.exe](https://github.com/Jack-zhj/photo-studio/releases/download/v1.1.6/PhotoStudio-x86.exe) | 5.3 MB | 32 位免安装 |
+
+校验值（MD5）：安装包 `92c485fd3765b3f87ed857e5916a1162`、x64 `c7af87e0974557b532de34b8141018b5`、x86 `2f27b4e29b88ac408646a4f5f6ea7c75`。
+
+仓库里只放源码，`dist/` 与大体积二进制不入库（见 `.gitignore`），构建方式见本文末尾。
+
+---
+
 ## 1. 交付物（dist/）
 
 | 文件 | 大小 | 说明 |

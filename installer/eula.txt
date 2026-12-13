@@ -1,0 +1,27 @@
+﻿PhotoStudio 软件许可与免责声明
+
+1. 授权
+   本软件（PhotoStudio 主程序）可自由用于个人与商业用途，可自由复制、分发，
+   分发时请保留本文件与程序完整性。源代码随安装目录不提供，如需源码请联系作者。
+
+2. 第三方组件
+   安装包内"兼容模式组件"一项目包含以下第三方组件，均以动态链接库形式分发，
+   未修改其源代码，各自遵循其原始许可：
+     · Mesa 3D（opengl32.dll / libgallium_wgl.dll）—— MIT 许可及 SGI 免费许可
+     · LLVM（libLLVM-23.dll）—— Apache License 2.0 WITH LLVM-exception
+     · SPIRV-Tools（libSPIRV-Tools.dll）—— Apache License 2.0
+     · MinGW-w64 运行时（libstdc++-6.dll / libgcc_s_seh-1.dll / libwinpthread-1.dll）
+       —— GPL-3.0 WITH GCC Runtime Library Exception
+     · libxml2 —— MIT 许可
+     · zlib / libz / zlib1 —— zlib 许可
+     · libiconv / libintl-8 / libtre-5 / libsystre-0 —— LGPL-2.1 及以上
+   上述组件的完整许可文本可在其官方网站获取。
+
+3. 免责
+   本软件按"现状"提供，不对适用性、无中断或结果正确性作任何明示或默示担保。
+   因使用本软件导致的任何数据丢失、业务损失或其他损害，作者不承担责任。
+   重要照片请务必保留原始文件，处理结果请自行核对。
+
+4. 数据处理
+   本软件完全在本机运行：不联网、不上传任何图像、不收集任何使用数据。
+   所有抠图、调色、编排运算都在本机 CPU 上完成。

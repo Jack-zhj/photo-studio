@@ -1,0 +1,25 @@
+[package]
+name = "photo-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+description = "PhotoStudio 图像算法内核：解码 / 调色 / 抠图 / 合成 / 编排"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+image = { version = "=0.25.1", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tiff",
+] }
+rayon = "=1.10.0"
+rayon-core = "=1.12.1"
+libloading = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,21 @@
+[source.crates-io]
+replace-with = "ustc"
+
+[source.ustc]
+registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"
+
+[target.x86_64-pc-windows-gnu]
+linker = "C:/msys64/mingw64/bin/gcc.exe"
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# 32 位构建：给 32 位 Windows 用（64 位 exe 在 32 位系统上会报「版本不兼容」）。
+# 同样静态链接 CRT，产物仍是免安装单文件。
+[target.i686-pc-windows-gnu]
+linker = "C:/msys64/mingw32/bin/gcc.exe"
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[build]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[net]
+git-fetch-with-cli = true

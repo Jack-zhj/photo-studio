@@ -1,0 +1,47 @@
+[package]
+name = "photostudio"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+description = "PhotoStudio 原生版：照片编排 / 换背景 / 修图"
+
+[[bin]]
+name = "PhotoStudio"
+path = "src/main.rs"
+
+[dependencies]
+photo-core = { path = "../crates/photo-core" }
+egui = "0.28.1"
+eframe = { version = "0.28.1", default-features = false, features = ["glow", "default_fonts"] }
+image = { version = "=0.25.1", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tiff",
+] }
+rfd = "0.15"
+glow = "0.13"
+
+
+# ---- Win7 兼容性锁版本 ----
+# 目标系统是 Windows 7 SP1，必须用 Rust 1.77（1.78 起 Rust 把 Windows 10 设为
+# 最低基线，1.79 起 std 依赖 ProcessPrng，Win7 上会加载失败）。
+# 而 2025 年后发布的 crate 大量改用 edition2024，cargo 1.77 解析不了它们的清单，
+# 因此这里把关键依赖钉在 2024 年的版本上。升级 Rust 后可整段删除。
+ab_glyph = "=0.2.25"
+url = "=2.5.0"
+winit = "=0.30.5"
+thiserror = "=1.0.69"
+png = "=0.17.13"
+getrandom = "=0.3.3"
+ahash = "=0.8.11"
+unicode-segmentation = "=1.11.0"
+unicode-bidi = "=0.3.15"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

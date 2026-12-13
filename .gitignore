@@ -1,0 +1,27 @@
+# ---- 依赖与构建产物（不入库）----
+node_modules/
+**/target/
+src-tauri/target/
+dist/
+
+# ---- 大体积 / 可再生成的二进制 ----
+*.onnx
+*.exe
+*.dll
+*.obj
+*.pdb
+*.rlib
+*.rmeta
+
+# ---- 探针与临时产物 ----
+tools/*.exe
+*.log
+startup-error.log
+probe.txt
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

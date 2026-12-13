@@ -1,0 +1,37 @@
+[package]
+name = "photo-studio"
+version = "0.1.0"
+description = "照片编排 / 换背景 / 修图 桌面工具"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "photo_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+photo-core = { path = "../crates/photo-core" }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tiff",
+] }
+rayon = "1.10"
+base64 = "0.22"
+rfd = "0.15"
+libloading = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

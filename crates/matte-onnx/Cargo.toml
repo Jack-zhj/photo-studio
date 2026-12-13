@@ -1,0 +1,16 @@
+[package]
+name = "matte-onnx"
+version = "0.1.0"
+edition = "2021"
+description = "可选：用 ONNX Runtime 跑分割模型，导出 C ABI 供 PhotoStudio 动态加载"
+
+[lib]
+name = "matte_onnx"
+crate-type = ["cdylib"]
+
+[dependencies]
+ort = { version = "2.0.0-rc.15", features = ["download-binaries"] }
+
+[profile.release]
+opt-level = 3
+lto = true
